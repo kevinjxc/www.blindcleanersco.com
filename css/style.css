@@ -182,17 +182,44 @@ img { display: block; max-width: 100%; }
 
 .hero { padding-top: clamp(1.5rem, 4vw, 3.5rem); }
 .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
-.hero .lead { margin-top: 1.5rem; }
+.hero-text { container-type: inline-size; }
+.hero .lead { margin-top: 1.5rem; font-size: 1.3rem; }
+/* beside the photo, the intro is sized from its column (cqi) so its three lines reach the edge */
+@media (min-width: 62.01rem) { .hero .lead { font-size: clamp(1.2rem, 3.96cqi, 1.34rem); } }
 
-/* the photo opens once, through slats, when the page loads */
-@property --open { syntax: "<number>"; inherits: false; initial-value: 1; }
-.opening {
-    --slat: calc(100% / 9);
-    -webkit-mask-image: repeating-linear-gradient(#000 0 calc(var(--slat) * var(--open)), transparent 0 var(--slat));
-    mask-image: repeating-linear-gradient(#000 0 calc(var(--slat) * var(--open)), transparent 0 var(--slat));
-    animation: open 1.1s cubic-bezier(.5, 0, .15, 1) .15s backwards;
+/* when the page loads, a blind in front of the photo tilts open and then draws up out of sight */
+.window { position: relative; }
+.blind { position: absolute; inset: 0; overflow: hidden; border-radius: var(--radius); perspective: 70rem; pointer-events: none; animation: blind-gone 0s 2.2s forwards; }
+.blind::before { content: ""; position: absolute; inset: 0; background-color: #12284F; opacity: 0; animation: room-dim 1s .25s ease-out backwards; } /* the room is dimmer until light comes in */
+.blind::after { /* the two lift cords */
+    content: ""; position: absolute; inset: 0 15% 4%; border-inline: 1.5px solid #B4C6E6; z-index: 1;
+    animation: cord-rise 1s 1.1s cubic-bezier(.6, 0, .25, 1) both;
 }
-@keyframes open { from { --open: 0; } }
+.blind i {
+    position: absolute; left: -1%; right: -1%; top: calc(100% / 12 * var(--i)); height: calc(100% / 12 + 2px);
+    background: linear-gradient(#FFFFFF, #EEF4FF 35%, #CFDDF4 88%, #AFC3E6); box-shadow: 0 2px 5px rgb(18 40 79 / .22);
+    rotate: x 76deg; translate: 0 calc((var(--i) + 1.5) * -100%); /* open and drawn up is the resting state: Safari drops a tilt that is only held by its animation */
+    animation: slat-tilt .8s calc(.25s + var(--i) * 15ms) cubic-bezier(.45, 0, .2, 1) backwards, slat-rise 1s 1.1s cubic-bezier(.6, 0, .25, 1) backwards;
+}
+.blind i:nth-child(1) { --i: 0; }
+.blind i:nth-child(2) { --i: 1; }
+.blind i:nth-child(3) { --i: 2; }
+.blind i:nth-child(4) { --i: 3; }
+.blind i:nth-child(5) { --i: 4; }
+.blind i:nth-child(6) { --i: 5; }
+.blind i:nth-child(7) { --i: 6; }
+.blind i:nth-child(8) { --i: 7; }
+.blind i:nth-child(9) { --i: 8; }
+.blind i:nth-child(10) { --i: 9; }
+.blind i:nth-child(11) { --i: 10; }
+.blind i:nth-child(12) { --i: 11; }
+html[data-theme="dark"] .blind i { background: linear-gradient(#D3DEF2, #C0CFEA 35%, #97ACD4 88%, #7A92C0); }
+html[data-theme="dark"] .blind::after { border-color: #7A92C0; }
+@keyframes slat-tilt { from { rotate: x 0deg; } }
+@keyframes slat-rise { from { translate: 0 0; } }
+@keyframes cord-rise { to { translate: 0 calc(-100% * 12.5 / 12); } }
+@keyframes room-dim { from { opacity: .4; } }
+@keyframes blind-gone { to { visibility: hidden; } }
 
 /* ---------- Photo beside text ---------- */
 
@@ -404,6 +431,7 @@ html.theme-switching .theme-toggle * { transition: opacity .4s ease-in-out !impo
     *, *::before, *::after { transition: none !important; animation: none !important; }
     ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
     .js .reveal { opacity: 1; transform: none; }
+    .blind { display: none; }
 }
 [id] { scroll-margin-top: 6.5rem; }
 
