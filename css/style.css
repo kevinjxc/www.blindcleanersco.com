@@ -400,4 +400,7 @@ html.theme-switching .theme-toggle * { transition: opacity .4s ease-in-out !impo
 [id] { scroll-margin-top: 6.5rem; }
 
 /* the last menu word lines up with the right edge of the page content */
-@media (min-width: 62.01rem) { .menu { margin-right: -.85rem; } }
+@media (min-width: 62.01rem) {
+    .menu { margin-right: -.85rem; }
+    .menu a::after { transform-origin: center; } /* the green bar grows from the middle */
+}
