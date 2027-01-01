@@ -9,7 +9,7 @@
     --ink: #12284F;       /* text on lime, in both modes */
     --head: #12284F;
     --text: #3C4B66;
-    --bg: #F4F7FB; --bg-ahead: #F4F7FB;
+    --bg: #F4F7FB;
     --surface: #FFFFFF;
     --form: #DFEAFE;
     --form-line: #B5CCF4;
@@ -17,7 +17,7 @@
     --field-line: #6A80A8;
     --line: #CBD8EC;
     --sky: #E2ECFD;
-    --top: #D6E5FE; --top-ahead: #D6E5FE;       /* top of the page, and the area above it when the page is pulled down */
+    --top: #D6E5FE; --top-ahead: #D6E5FE;       /* the navbar, the top of the page, and the area above it when the page is pulled down */
     --error: #B3261E;
     --star: #C81E1E;
     --foot-top: #1F62D6;
@@ -34,7 +34,7 @@ html[data-theme="dark"] {
     --link: #93B9FF;
     --head: #EDF3FD;
     --text: #BFCADF;
-    --bg: #17233B; --bg-ahead: #17233B;
+    --bg: #17233B;
     --surface: #22314F;
     --form: #22314F;
     --form-line: #3A4D74;
@@ -52,9 +52,6 @@ html[data-theme="dark"] {
 
 *, *::before, *::after { box-sizing: border-box; }
 
-/* the navbar takes the color of the page behind it: blue at the top, plain once the fade has passed. script.js sets --past (0 to 1) from the scroll position */
-html { --bar: color-mix(in srgb, var(--bg) calc(var(--past, 0) * 100%), var(--top)); --bar-ahead: color-mix(in srgb, var(--bg-ahead) calc(var(--past, 0) * 100%), var(--top-ahead)); }
-
 html { scroll-behavior: smooth; overflow-x: clip; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 /* Safari fills the area past the page's ends with this color. script.js switches --edge to the footer color in the bottom half. */
@@ -69,7 +66,8 @@ body {
 
 main { position: relative; isolation: isolate; overflow-x: clip; background-color: var(--bg); padding-bottom: calc(clamp(5rem, 8vw, 7.5rem) + clamp(5rem, 9vw, 7.5rem)); }
 
-/* ---------- Page background: one soft blue fade at the top ---------- */
+/* ---------- Page background: one soft blue fade at the top ----------
+   The navbar and the browser's strip above it keep the blue the page starts with, all the way down, so neither changes while scrolling. */
 
 main { margin-top: -5.6625rem; padding-top: 5.75rem; background-image: linear-gradient(var(--top) 5.6625rem, transparent); background-size: 100% 34rem; background-repeat: no-repeat; } /* runs up behind the navbar */
 
@@ -98,6 +96,7 @@ h1 span { color: var(--blue); }
 
 p { margin: 0; }
 p, li, figcaption, legend, label { text-wrap: balance; } /* even rows, so the last one is never left short */
+@media (max-width: 40rem) { p, li { text-wrap: pretty; } } /* phones: rows fill the narrow column instead of all stopping early */
 strong { font-weight: 600; color: var(--head); }
 a { color: var(--link); text-underline-offset: .2em; }
 ul { margin: 0; padding: 0; list-style: none; }
@@ -148,17 +147,17 @@ img { display: block; max-width: 100%; }
 /* ---------- Header ---------- */
 
 /* the .85rem above the menu slides away as you scroll, which leaves a 77px bar with the menu in its middle */
-.site-header { position: sticky; top: -.85rem; z-index: 10; padding-top: calc(.85rem + env(safe-area-inset-top)); background-color: var(--bar); }
+.site-header { position: sticky; top: -.85rem; z-index: 10; padding-top: calc(.85rem + env(safe-area-inset-top)); background-color: var(--top); }
 /* one crisp line once the page has scrolled */
 .site-header::before { content: ""; position: absolute; inset: auto 0 -1px; height: 1px; pointer-events: none; opacity: 0; background-color: var(--line); transition: opacity .2s ease; }
 .site-header.scrolled::before { opacity: 1; }
 /* iPhone and iPad: Safari copies the navbar's own color into the strip above it, always one frame late. So that color sits hidden behind the
    layer you see and runs one frame ahead during a light/dark switch, and the two change together. */
 @supports (-webkit-touch-callout: none) {
-    .site-header { background-color: var(--bar-ahead); }
-    .site-header::after { content: ""; position: absolute; inset: 0; z-index: -1; background-color: var(--bar); pointer-events: none; }
+    .site-header { background-color: var(--top-ahead); }
+    .site-header::after { content: ""; position: absolute; inset: 0; z-index: -1; background-color: var(--top); pointer-events: none; }
 }
-.bar-fill { position: absolute; inset: -12rem 0 0; z-index: -2; background-color: var(--bar); pointer-events: none; }
+.bar-fill { position: absolute; inset: -12rem 0 0; z-index: -2; background-color: var(--top); pointer-events: none; }
 
 .nav { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 4.8125rem; }
 .brand { display: flex; align-items: center; gap: .8rem; font-size: 1.5rem; font-weight: 600; font-stretch: 112%; letter-spacing: -.01em; white-space: nowrap; color: var(--head); text-decoration: none; transition: transform .2s ease; }
@@ -373,7 +372,6 @@ html:not(.js) .theme-toggle { display: none; }
 @property --text { syntax: "<color>"; inherits: true; initial-value: #000; }
 @property --bg { syntax: "<color>"; inherits: true; initial-value: #000; }
 @property --surface { syntax: "<color>"; inherits: true; initial-value: #000; }
-@property --bg-ahead { syntax: "<color>"; inherits: true; initial-value: #000; }
 @property --top-ahead { syntax: "<color>"; inherits: true; initial-value: #000; }
 @property --form { syntax: "<color>"; inherits: true; initial-value: #000; }
 @property --form-line { syntax: "<color>"; inherits: true; initial-value: #000; }
@@ -386,7 +384,7 @@ html:not(.js) .theme-toggle { display: none; }
 @property --star { syntax: "<color>"; inherits: true; initial-value: #000; }
 @property --foot-top { syntax: "<color>"; inherits: true; initial-value: #000; }
 @property --foot { syntax: "<color>"; inherits: true; initial-value: #000; }
-html.theme-switching { transition: --bg-ahead .4s ease-in-out -15ms, --top-ahead .4s ease-in-out -15ms, --form .4s ease-in-out, --form-line .4s ease-in-out, --btn .4s ease-in-out, --link .4s ease-in-out, --head .4s ease-in-out, --text .4s ease-in-out, --bg .4s ease-in-out, --surface .4s ease-in-out, --field .4s ease-in-out, --field-line .4s ease-in-out, --line .4s ease-in-out, --sky .4s ease-in-out, --top .4s ease-in-out, --error .4s ease-in-out, --star .4s ease-in-out, --foot-top .4s ease-in-out, --foot .4s ease-in-out; }
+html.theme-switching { transition: --top-ahead .4s ease-in-out -15ms, --form .4s ease-in-out, --form-line .4s ease-in-out, --btn .4s ease-in-out, --link .4s ease-in-out, --head .4s ease-in-out, --text .4s ease-in-out, --bg .4s ease-in-out, --surface .4s ease-in-out, --field .4s ease-in-out, --field-line .4s ease-in-out, --line .4s ease-in-out, --sky .4s ease-in-out, --top .4s ease-in-out, --error .4s ease-in-out, --star .4s ease-in-out, --foot-top .4s ease-in-out, --foot .4s ease-in-out; }
 html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after { transition: none !important; }
 html.theme-switching .theme-toggle * { transition: opacity .4s ease-in-out !important; }
 
@@ -406,7 +404,7 @@ html.theme-switching .theme-toggle * { transition: opacity .4s ease-in-out !impo
     main { padding-top: 5.5rem; }
     .brand { gap: .7rem; font-size: clamp(1.1rem, 5.6vw, 1.35rem); }
     .brand img { width: 2.75rem; height: 2.75rem; }
-    .menu { position: absolute; left: 0; right: 0; top: 100%; padding: .5rem clamp(1.25rem, 4vw, 4rem) 1.5rem; background-color: var(--bar); border-bottom: 1px solid var(--line); visibility: hidden; opacity: 0; transition: opacity .2s ease, visibility .2s; }
+    .menu { position: absolute; left: 0; right: 0; top: 100%; padding: .5rem clamp(1.25rem, 4vw, 4rem) 1.5rem; background-color: var(--top); border-bottom: 1px solid var(--line); visibility: hidden; opacity: 0; transition: opacity .2s ease, visibility .2s; }
     .menu.is-open { visibility: visible; opacity: 1; }
     .menu ul { flex-direction: column; align-items: stretch; gap: 0; }
     .menu a { padding: .85rem 0; font-size: 1.2rem; }

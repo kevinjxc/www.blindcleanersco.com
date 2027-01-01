@@ -14,19 +14,9 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape" && menu.classList.contains("is-open")) { setMenu(false); hamburger.focus(); }
 });
 
-// Navbar: a line once the page has scrolled, and the color of the page behind it
+// Navbar: a line once the page has scrolled
 const header = document.querySelector(".site-header");
-let past = -1;
-const markHeader = () => {
-  header.classList.toggle("scrolled", scrollY > 8);
-  const rem = parseFloat(getComputedStyle(root).fontSize);
-  // the page's blue fade runs from 5.6625rem (the bar's bottom edge) to 34rem, and the bar's first .85rem of scrolling only slides its top space away
-  const now = Math.min(1, Math.max(0, (scrollY - .85 * rem) / ((34 - 5.6625) * rem)));
-  if (now === past) return false;
-  past = now;
-  root.style.setProperty("--past", now.toFixed(4));
-  return true;
-};
+const markHeader = () => header.classList.toggle("scrolled", scrollY > 8);
 markHeader();
 
 document.querySelectorAll(".current-year").forEach((el) => { el.textContent = new Date().getFullYear(); });
@@ -36,17 +26,11 @@ const isSafari = "GestureEvent" in window; // Mac, iPhone and iPad
 const isMacSafari = isSafari && !CSS.supports("-webkit-touch-callout", "none");
 const isDark = () => root.dataset.theme === "dark";
 
-// the browser's own bar takes the navbar's color, whatever it is at that moment
-const paintBars = () => {
-  const c = getComputedStyle(header).backgroundColor, mix = c.match(/^color\(srgb ([\d.]+) ([\d.]+) ([\d.]+)/); // blended colors come back as 0 to 1
-  document.querySelector('meta[name="theme-color"]').content = mix ? `rgb(${mix.slice(1).map((n) => Math.round(n * 255))})` : c;
-};
+// the browser's own bar takes the navbar's color, also halfway through a light/dark switch
+const paintBars = () => { document.querySelector('meta[name="theme-color"]').content = getComputedStyle(header).backgroundColor; };
 paintBars();
 addEventListener("pageshow", () => { markHeader(); paintBars(); }); // going back can land part-way down the page
-addEventListener("scroll", () => {
-  if (!markHeader()) return;
-  if (isSafari) followFade(120); else paintBars();
-}, { passive: true });
+addEventListener("scroll", markHeader, { passive: true });
 
 // Pulling the page past an end shows the navbar color at the top and the footer color at the bottom
 (() => {
@@ -60,7 +44,7 @@ addEventListener("scroll", () => {
     root.classList.add("is-mac-safari");
     add("bar-fill", header);
     add("past-end", document.body);
-    root.style.setProperty("--edge", "var(--bar)");
+    root.style.setProperty("--edge", "var(--top)");
     return;
   }
   let last = "";
