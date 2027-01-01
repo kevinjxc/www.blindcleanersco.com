@@ -48,11 +48,22 @@ addEventListener("scroll", markHeader, { passive: true });
     return;
   }
   let last = "";
+  // While the page is pinched, the area around it keeps the page color the whole time. Zooming changes the scroll numbers, so they would flip the color
+  // halfway. It starts when a second finger lands and ends once the zoom is back to normal and the bounce is over.
+  let fingers = false, gesture = false, heldUntil = 0, release;
+  const pinched = () => fingers || gesture || performance.now() < heldUntil || Math.abs((window.visualViewport ? window.visualViewport.scale : 1) - 1) > .01;
+  const hold = () => { heldUntil = performance.now() + 700; clearTimeout(release); release = setTimeout(setEdge, 720); setEdge(); };
   const setEdge = () => {
-    const v = scrollY / Math.max(1, root.scrollHeight - innerHeight) > 0.5 ? "var(--foot)" : "var(--top)";
+    const v = !pinched() && scrollY / Math.max(1, root.scrollHeight - innerHeight) > 0.5 ? "var(--foot)" : "var(--top)";
     if (v !== last) { root.style.setProperty("--edge", v); last = v; }
   };
   ["scroll", "resize", "load", "pageshow"].forEach((t) => addEventListener(t, setEdge, { passive: true }));
+  const on = (type, fn) => window.addEventListener(type, fn, { passive: true });
+  on("touchstart", (e) => { if (e.touches.length > 1) { fingers = true; hold(); } else gesture = false; });
+  ["touchend", "touchcancel"].forEach((t) => on(t, (e) => { if (fingers && e.touches.length < 2) { fingers = false; hold(); } }));
+  on("gesturestart", () => { gesture = true; hold(); });
+  on("gestureend", () => { gesture = false; hold(); });
+  if (window.visualViewport) window.visualViewport.addEventListener("resize", () => { if (pinched()) hold(); else setEdge(); });
   setEdge();
 })();
 
