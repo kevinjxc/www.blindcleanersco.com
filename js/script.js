@@ -43,6 +43,7 @@ addEventListener("scroll", markHeader, { passive: true });
   if (isMacSafari) { // it colors its top bar from html/body, so those follow the navbar and a block behind the page does the rest
     root.classList.add("is-mac-safari");
     add("bar-fill", header);
+    add("bar-strip", document.body); // followFade takes it away again, see style.css
     add("past-end", document.body);
     root.style.setProperty("--edge", "var(--top)");
     return;
@@ -59,6 +60,7 @@ addEventListener("scroll", markHeader, { passive: true });
 // Keeps the browser's bar in step with a fade. Safari only re-reads its top strip when a pinned element comes or goes, so there a tiny invisible one is swapped on every frame.
 let fadeRun = 0;
 function followFade(ms) {
+  document.querySelector(".bar-strip")?.remove();
   const run = ++fadeRun, end = performance.now() + ms;
   let dot;
   const step = (now) => {
