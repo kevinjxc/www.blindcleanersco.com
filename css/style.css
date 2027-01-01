@@ -157,12 +157,12 @@ img { display: block; max-width: 100%; }
     .site-header { background-color: var(--top-ahead); }
     .site-header::after { content: ""; position: absolute; inset: 0; z-index: -1; background-color: var(--top); pointer-events: none; }
 }
-/* Safari on Mac: two parts, both added by script.js.
-   .bar-fill   the navbar's color continues up behind Safari's own bar.
-   .bar-strip  Safari copies this strip's color into its bar, but after the first click it never looks again. A light/dark switch takes the strip
-               away, so Safari lets go of the old color and .bar-fill shows, fading along with the page. */
+/* Safari on Mac copies the color of whatever is pinned at the top into its own bar, and after the first click or scroll it never
+   looks again, so that color got stuck on a light/dark switch. It copies nothing from a see-through filter, so the navbar has one that changes
+   nothing: Safari's bar then uses the page's own color, solid and always the current one. */
+@supports (font: -apple-system-body) and (not (-webkit-touch-callout: none)) { .site-header { -webkit-backdrop-filter: opacity(1); backdrop-filter: opacity(1); } }
+/* .bar-fill (added by script.js): the navbar's color continues up behind Safari's bar. */
 .bar-fill { position: absolute; inset: -12rem 0 0; z-index: -2; background-color: var(--top); pointer-events: none; }
-.bar-strip { position: fixed; top: 0; left: 0; right: 0; height: 12px; z-index: 11; background-color: var(--top); pointer-events: none; }
 
 .nav { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 4.8125rem; }
 .brand { display: flex; align-items: center; gap: .8rem; font-size: 1.5rem; font-weight: 600; font-stretch: 112%; letter-spacing: -.01em; white-space: nowrap; color: var(--head); text-decoration: none; transition: transform .2s ease; }
