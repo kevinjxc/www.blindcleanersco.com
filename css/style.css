@@ -71,7 +71,7 @@ main { position: relative; isolation: isolate; overflow-x: clip; background-colo
 
 /* ---------- Page background: one soft blue fade at the top ---------- */
 
-main { margin-top: -5rem; padding-top: 5rem; background-image: linear-gradient(var(--top) 5rem, transparent); background-size: 100% 34rem; background-repeat: no-repeat; } /* runs up behind the navbar */
+main { margin-top: -5.6625rem; padding-top: 5.75rem; background-image: linear-gradient(var(--top) 5.6625rem, transparent); background-size: 100% 34rem; background-repeat: no-repeat; } /* runs up behind the navbar */
 
 /* a quiet full-width band */
 .wash { padding-block: clamp(3.5rem, 7vw, 5.5rem); background-color: var(--sky); }
@@ -147,7 +147,8 @@ img { display: block; max-width: 100%; }
 
 /* ---------- Header ---------- */
 
-.site-header { position: sticky; top: 0; z-index: 10; padding-top: env(safe-area-inset-top); background-color: var(--bar); }
+/* the .85rem above the menu slides away as you scroll, which leaves a 77px bar with the menu in its middle */
+.site-header { position: sticky; top: -.85rem; z-index: 10; padding-top: calc(.85rem + env(safe-area-inset-top)); background-color: var(--bar); }
 /* one crisp line once the page has scrolled */
 .site-header::before { content: ""; position: absolute; inset: auto 0 -1px; height: 1px; pointer-events: none; opacity: 0; background-color: var(--line); transition: opacity .2s ease; }
 .site-header.scrolled::before { opacity: 1; }
@@ -159,7 +160,7 @@ img { display: block; max-width: 100%; }
 }
 .bar-fill { position: absolute; inset: -12rem 0 0; z-index: -2; background-color: var(--bar); pointer-events: none; }
 
-.nav { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 5rem; }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 4.8125rem; }
 .brand { display: flex; align-items: center; gap: .8rem; font-size: 1.5rem; font-weight: 600; font-stretch: 112%; letter-spacing: -.01em; white-space: nowrap; color: var(--head); text-decoration: none; transition: transform .2s ease; }
 .brand:hover { transform: scale(1.04); }
 .brand:active { transform: scale(.97); transition-duration: .08s; }
@@ -402,7 +403,7 @@ html.theme-switching .theme-toggle * { transition: opacity .4s ease-in-out !impo
 
 @media (max-width: 62rem) {
     .hamburger { display: block; }
-    .nav { height: 4.5rem; }
+    main { padding-top: 5.5rem; }
     .brand { gap: .7rem; font-size: clamp(1.1rem, 5.6vw, 1.35rem); }
     .brand img { width: 2.75rem; height: 2.75rem; }
     .menu { position: absolute; left: 0; right: 0; top: 100%; padding: .5rem clamp(1.25rem, 4vw, 4rem) 1.5rem; background-color: var(--bar); border-bottom: 1px solid var(--line); visibility: hidden; opacity: 0; transition: opacity .2s ease, visibility .2s; }

@@ -19,8 +19,9 @@ const header = document.querySelector(".site-header");
 let past = -1;
 const markHeader = () => {
   header.classList.toggle("scrolled", scrollY > 8);
-  const fade = 29 * parseFloat(getComputedStyle(root).fontSize); // the page's blue fade runs from 5rem to 34rem
-  const now = Math.min(1, Math.max(0, scrollY / fade));
+  const rem = parseFloat(getComputedStyle(root).fontSize);
+  // the page's blue fade runs from 5.6625rem (the bar's bottom edge) to 34rem, and the bar's first .85rem of scrolling only slides its top space away
+  const now = Math.min(1, Math.max(0, (scrollY - .85 * rem) / ((34 - 5.6625) * rem)));
   if (now === past) return false;
   past = now;
   root.style.setProperty("--past", now.toFixed(4));
