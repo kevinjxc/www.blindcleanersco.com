@@ -148,8 +148,8 @@ img { display: block; max-width: 100%; }
 
 /* the .85rem above the menu slides away as you scroll, which leaves a 77px bar with the menu in its middle */
 .site-header { position: sticky; top: -.85rem; z-index: 10; padding-top: calc(.85rem + env(safe-area-inset-top)); background-color: var(--top); }
-/* one crisp line once the page has scrolled */
-.site-header::before { content: ""; position: absolute; inset: auto 0 -1px; height: 1px; pointer-events: none; opacity: 0; background-color: var(--line); transition: opacity .2s ease; }
+/* one crisp line once the page has scrolled. It sits inside the navbar: hanging below it, Chrome left bits of the old color behind on every light/dark switch */
+.site-header::before { content: ""; position: absolute; inset: auto 0 0; height: 1px; pointer-events: none; opacity: 0; background-color: var(--line); transition: opacity .2s ease; }
 .site-header.scrolled::before { opacity: 1; }
 /* iPhone and iPad: Safari copies the navbar's own color into the strip above it, always one frame late. So that color sits hidden behind the
    layer you see and runs one frame ahead during a light/dark switch, and the two change together. */
