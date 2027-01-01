@@ -1,6 +1,6 @@
 // The forms on Contact and Jobs send their answers to the same Google Forms the site used before, so replies land in the same place.
 // Field names (entry.123) are Google's question ids, and each choice's value must match the wording in the Google Form exactly.
-// Choices marked data-note aren't in the Google Form, so they are written into Additional Information instead.
+// data-pages lists the Google Form's sections, counting from 0, so it changes if a section is added or removed there.
 document.querySelectorAll("form[data-google-form]").forEach((form) => {
   const status = form.querySelector(".form-status");
   const button = form.querySelector("[type=submit]");
@@ -44,7 +44,6 @@ document.querySelectorAll("form[data-google-form]").forEach((form) => {
     if (wrong.length) { say(""); wrong[0].focus(); return; }
 
     const body = new URLSearchParams();
-    const notes = [...form.querySelectorAll("[data-note]:checked")].map((n) => n.dataset.note);
     for (const [name, value] of new FormData(form)) {
       if (!name.startsWith("entry.") || !value.trim()) continue;
       const input = form.querySelector(`[name="${name}"]`);
@@ -52,10 +51,6 @@ document.querySelectorAll("form[data-google-form]").forEach((form) => {
         const [y, m, d] = value.split("-");
         body.append(name + "_year", y); body.append(name + "_month", +m); body.append(name + "_day", +d);
       } else body.append(name, value.trim());
-    }
-    if (notes.length) {
-      const extra = form.dataset.notes;
-      body.set(extra, [...notes, body.get(extra)].filter(Boolean).join("\n"));
     }
     body.append("pageHistory", form.dataset.pages);
 

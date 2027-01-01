@@ -11,18 +11,21 @@
     --text: #3C4B66;
     --bg: #F4F7FB;
     --surface: #FFFFFF;
-    --field: #F4F7FB;
-    --field-line: #8397B8;
+    --form: #DFEAFE;
+    --form-line: #B5CCF4;
+    --field: #F8FBFF;
+    --field-line: #6A80A8;
     --line: #CBD8EC;
     --sky: #E2ECFD;
     --top: #D6E5FE;       /* top of the page, and the area above it when the page is pulled down */
     --error: #B3261E;
-    --star: #DC2626;
+    --star: #C81E1E;
     --foot-top: #1F62D6;
     --foot: #17479E;      /* the footer's solid color, also shown when the page is pulled past its end */
     --shadow: 0 1px 2px rgba(18, 40, 79, .06), 0 14px 34px -18px rgba(18, 40, 79, .35);
     --radius: .75rem;
-    --font: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --display: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif; /* headings, name and prices */
+    --font: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
     --gap: clamp(4.5rem, 9vw, 7.5rem); /* space between sections */
 }
 html[data-theme="dark"] {
@@ -33,6 +36,8 @@ html[data-theme="dark"] {
     --text: #BFCADF;
     --bg: #17233B;
     --surface: #22314F;
+    --form: #22314F;
+    --form-line: #3A4D74;
     --field: #1B2842;
     --field-line: #7087B5;
     --line: #3A4D74;
@@ -76,6 +81,7 @@ main { margin-top: -5rem; padding-top: 5rem; background-image: linear-gradient(v
     margin-inline: auto;
 }
 
+h1, h2, h3, .brand, .price, .jumbo { font-family: var(--display); }
 h1, h2, h3 {
     margin: 0;
     font-stretch: 118%;
@@ -224,7 +230,7 @@ img { display: block; max-width: 100%; }
 @media (hover: hover) { .method:hover { transform: translateY(-4px); } }
 :is(.method h2, .method h3) { font-size: 1.45rem; line-height: 1.2; }
 .method .price { margin-top: 1.1rem; font-size: 2.35rem; font-weight: 700; font-stretch: 112%; line-height: 1.1; letter-spacing: -.03em; color: var(--link); }
-.method .price small { display: block; margin-top: .3rem; font-size: 1rem; font-weight: 500; font-stretch: 100%; letter-spacing: 0; color: var(--text); }
+.method .price small { display: block; font-family: var(--font); margin-top: .3rem; font-size: 1rem; font-weight: 500; font-stretch: 100%; letter-spacing: 0; color: var(--text); }
 .method > p:not(.price) { margin-top: 1rem; }
 .method .text-link { margin-top: auto; padding-top: 1.25rem; padding-bottom: 0; }
 .note { margin-top: 1.5rem; max-width: 46rem; }
@@ -250,7 +256,9 @@ main { flex: 1 0 auto; }
 .aside { display: grid; gap: 1.75rem; }
 .aside p { margin-top: .35rem; }
 .aside a { overflow-wrap: anywhere; }
-.form { display: grid; gap: 1.5rem; padding: clamp(1.25rem, 3.5vw, 2.5rem); background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); }
+.form { display: grid; gap: 1.5rem; padding: clamp(1.25rem, 3.5vw, 2.5rem); background: var(--form); border-radius: var(--radius); box-shadow: var(--shadow); position: relative; isolation: isolate; overflow: hidden; border: 1px solid var(--form-line); padding-bottom: 5rem; }
+/* curved slats along the bottom of the card */
+.form::after { content: ""; position: absolute; inset: auto 0 0; height: 3.25rem; z-index: -1; pointer-events: none; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120' preserveAspectRatio='none' fill='none' stroke='%234285F4' stroke-width='1.5'%3E%3Cpath d='M-10 48C240 14 480 78 760 44S1200 14 1450 46' stroke-opacity='.16' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M-10 72C240 38 480 102 760 68S1200 38 1450 70' stroke-opacity='.26' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M-10 96C240 62 480 126 760 92S1200 62 1450 94' stroke-opacity='.36' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
 .form h2 { font-size: 1.45rem; }
 .form h2:not(:first-child) { margin-top: 1rem; }
 .row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1.25rem; }
@@ -331,6 +339,8 @@ html:not(.js) .theme-toggle { display: none; }
 @property --text { syntax: "<color>"; inherits: true; initial-value: #000; }
 @property --bg { syntax: "<color>"; inherits: true; initial-value: #000; }
 @property --surface { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --form { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --form-line { syntax: "<color>"; inherits: true; initial-value: #000; }
 @property --field { syntax: "<color>"; inherits: true; initial-value: #000; }
 @property --field-line { syntax: "<color>"; inherits: true; initial-value: #000; }
 @property --line { syntax: "<color>"; inherits: true; initial-value: #000; }
@@ -340,7 +350,7 @@ html:not(.js) .theme-toggle { display: none; }
 @property --star { syntax: "<color>"; inherits: true; initial-value: #000; }
 @property --foot-top { syntax: "<color>"; inherits: true; initial-value: #000; }
 @property --foot { syntax: "<color>"; inherits: true; initial-value: #000; }
-html.theme-switching { transition: --btn .4s ease-in-out, --link .4s ease-in-out, --head .4s ease-in-out, --text .4s ease-in-out, --bg .4s ease-in-out, --surface .4s ease-in-out, --field .4s ease-in-out, --field-line .4s ease-in-out, --line .4s ease-in-out, --sky .4s ease-in-out, --top .4s ease-in-out, --error .4s ease-in-out, --star .4s ease-in-out, --foot-top .4s ease-in-out, --foot .4s ease-in-out; }
+html.theme-switching { transition: --form .4s ease-in-out, --form-line .4s ease-in-out, --btn .4s ease-in-out, --link .4s ease-in-out, --head .4s ease-in-out, --text .4s ease-in-out, --bg .4s ease-in-out, --surface .4s ease-in-out, --field .4s ease-in-out, --field-line .4s ease-in-out, --line .4s ease-in-out, --sky .4s ease-in-out, --top .4s ease-in-out, --error .4s ease-in-out, --star .4s ease-in-out, --foot-top .4s ease-in-out, --foot .4s ease-in-out; }
 html.theme-switching *, html.theme-switching *::before, html.theme-switching *::after { transition: none !important; }
 html.theme-switching .theme-toggle * { transition: opacity .4s ease-in-out !important; }
 
