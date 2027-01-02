@@ -109,8 +109,6 @@ img { display: block; max-width: 100%; }
 .photo { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); background-color: var(--sky); box-shadow: var(--shadow); }
 .section { margin-top: var(--gap); }
 
-.skip-link { position: absolute; left: 1rem; top: -5rem; z-index: 20; padding: .7rem 1.1rem; color: #fff; background: var(--btn); }
-.skip-link:focus { top: 1rem; }
 
 /* ---------- Buttons ---------- */
 
